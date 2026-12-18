@@ -6,7 +6,7 @@ Each run reads the IDs that TMDB lists as changed, marks which IDs are in the da
 
 ```
 >>> import polars as pl
->>> pl.read_parquet("https://josh.github.io/tmdb-index/tmdb-movie.parquet").filter(pl.col("imdb_numeric_id") == 111161)
+>>> pl.read_parquet("https://example.com/tmdb-movie.parquet").filter(pl.col("imdb_numeric_id") == 111161)
 ┌──────────┬─────────────┬──────────────┬──────────────────┬────────────────┬─────────────────────────────┬───────────────────────┬───────────────────────────┐
 │ id (u32) ┆ date (date) ┆ adult (bool) ┆ in_export (bool) ┆ success (bool) ┆ retrieved_at (datetime[ns]) ┆ imdb_numeric_id (u32) ┆ wikidata_numeric_id (u32) │
 ╞══════════╪═════════════╪══════════════╪══════════════════╪════════════════╪═════════════════════════════╪═══════════════════════╪═══════════════════════════╡
@@ -14,11 +14,7 @@ Each run reads the IDs that TMDB lists as changed, marks which IDs are in the da
 └──────────┴─────────────┴──────────────┴──────────────────┴────────────────┴─────────────────────────────┴───────────────────────┴───────────────────────────┘
 ```
 
-There is one index per type:
-
-- <https://josh.github.io/tmdb-index/tmdb-movie.parquet>
-- <https://josh.github.io/tmdb-index/tmdb-tv.parquet>
-- <https://josh.github.io/tmdb-index/tmdb-person.parquet>
+There is one index per type: `movie`, `tv` and `person`.
 
 ## Schema
 
@@ -40,7 +36,7 @@ Rows are sorted by `id`, with one row for every ID from 0 to the largest known.
 
 ```sh
 go install github.com/josh/tmdb-index@latest
-TMDB_INDEX_URL=https://josh.github.io/tmdb-index/tmdb-movie.parquet \
+TMDB_INDEX_URL=https://example.com/tmdb-movie.parquet \
   TMDB_TYPE=movie \
   TMDB_API_KEY=... \
   tmdb-index tmdb-movie.parquet
