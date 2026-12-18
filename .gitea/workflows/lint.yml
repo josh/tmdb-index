@@ -9,8 +9,6 @@ permissions:
 
 jobs:
   go-version:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-slim-amd64
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
       - uses: josh/check-nixpkgs-go@8eddf920954415accedbba0f0cdebc90a3ce307a # v1.0.0
