@@ -28,7 +28,7 @@ import (
 )
 
 const (
-	Version                = "1.2.1"
+	Version                = "2.0.0"
 	defaultAPIURL          = "https://api.themoviedb.org"
 	exportURL              = "https://files.tmdb.org/p/exports"
 	defaultBackfillLimit   = 10

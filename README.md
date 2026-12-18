@@ -35,7 +35,7 @@ Rows are sorted by `id`, with one row for every ID from 0 to the largest known.
 ## Usage
 
 ```sh
-go install github.com/josh/tmdb-index@latest
+go install github.com/josh/tmdb-index/v2@latest
 TMDB_INDEX_URL=https://example.com/tmdb-movie.parquet \
   TMDB_TYPE=movie \
   TMDB_API_KEY=... \

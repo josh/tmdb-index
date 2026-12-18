@@ -1,4 +1,4 @@
-module github.com/josh/tmdb-index
+module github.com/josh/tmdb-index/v2
 
 go 1.26.0
 
