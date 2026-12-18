@@ -38,6 +38,7 @@ const (
 	maxRetryDelay          = time.Minute
 	maxConsecutiveFailures = 10
 	rowGroupSize           = 128 * 1024
+	readBatchSize          = 8 * 1024
 	dateLayout             = "2006-01-02"
 )
 
@@ -258,9 +259,20 @@ func newIndex(rows []row) (index, error) {
 }
 
 func readIndex(data []byte) (index, error) {
-	rows, err := parquet.Read[row](bytes.NewReader(data), int64(len(data)))
+	f, err := parquet.OpenFile(bytes.NewReader(data), int64(len(data)))
 	if err != nil {
 		return nil, err
+	}
+	r := parquet.NewGenericReader[row](f)
+	defer r.Close()
+	rows := make([]row, f.NumRows())
+	// Reading every row in one call takes several times the memory.
+	for read := 0; read < len(rows); {
+		n, err := r.Read(rows[read:min(read+readBatchSize, len(rows))])
+		read += n
+		if err != nil && read < len(rows) {
+			return nil, fmt.Errorf("read %d of %d rows: %w", read, len(rows), err)
+		}
 	}
 	return newIndex(rows)
 }
