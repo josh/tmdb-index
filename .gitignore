@@ -1,5 +1,2 @@
-__pycache__/
-.*_cache/
-.coverage
+/tmdb-index
 *.parquet
-/.venv/

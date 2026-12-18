@@ -24,21 +24,21 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
 
-      - name: Install dependencies
-        run: uv sync
-
-      - name: Download from gh-pages
+      - name: Build
         run: |
-          curl --fail --silent --show-error "https://josh.github.io/tmdb-index/tmdb-${{ matrix.type }}.parquet" --output tmdb-${{ matrix.type }}.parquet
+          go build
 
       - name: Update index
         run: |
-          uv run tmdb-index tmdb-${{ matrix.type }}.parquet
+          ./tmdb-index tmdb-${{ matrix.type }}.parquet
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           TMDB_TYPE: ${{ matrix.type }}
+          TMDB_INDEX_URL: https://josh.github.io/tmdb-index/tmdb-${{ matrix.type }}.parquet
           TMDB_BACKFILL_LIMIT: ${{ vars.TMDB_BACKFILL_LIMIT }}
           TMDB_DAYS_LIMIT: ${{ vars.TMDB_DAYS_LIMIT }}
           TMDB_REFRESH_LIMIT: ${{ vars.TMDB_REFRESH_LIMIT }}
