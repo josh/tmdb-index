@@ -37,6 +37,7 @@ const (
 	maxAttempts            = 5
 	maxRetryDelay          = time.Minute
 	maxConsecutiveFailures = 10
+	maxChangePages         = 1000 // TMDB rejects later pages
 	rowGroupSize           = 128 * 1024
 	readBatchSize          = 8 * 1024
 	dateLayout             = "2006-01-02"
@@ -384,7 +385,7 @@ func (t tmdb) changes(ctx context.Context, media mediaType, d day) ([]change, er
 	var changes []change
 	// Pages are cached separately and can disagree on total_pages, so read
 	// until one is empty.
-	for page := 1; ; page++ {
+	for page := 1; page <= maxChangePages; page++ {
 		var resp struct {
 			Results []change `json:"results"`
 		}
@@ -402,6 +403,8 @@ func (t tmdb) changes(ctx context.Context, media mediaType, d day) ([]change, er
 		}
 		changes = append(changes, resp.Results...)
 	}
+	slog.Warn("TMDB changes truncated", "type", media.name, "day", d, "changes", len(changes))
+	return changes, nil
 }
 
 // changeDays starts a day before the last recorded one, so that each day is
